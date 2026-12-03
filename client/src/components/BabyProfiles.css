@@ -1,5 +1,6 @@
 .baby-profiles-container {
   max-width: 100%;
+  width: 100%;
   margin: 0 auto;
   padding: 1rem;
   color: var(--color-text-primary);
@@ -26,6 +27,9 @@
   overflow-y: auto;
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
+  /* Keep content width stable whether or not a scrollbar is shown */
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
 }
 
 .baby-profiles-header {
