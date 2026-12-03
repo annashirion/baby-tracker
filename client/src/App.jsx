@@ -226,7 +226,7 @@ function App() {
   }
 
   return (
-    <div className="app-container">
+    <div className="app-container app-home">
       <div className="app-header">
         <EmojiPicker
           currentEmoji={user.emoji}
