@@ -8,6 +8,7 @@ import DayListView from './DayListView';
 import ActionEditPopup from './ActionEditPopup';
 import Spinner from './Spinner';
 import RefreshButton from './RefreshButton';
+import { useBackLayer } from '../utils/useBackLayer';
 
 function Reports({ profile, onClose, openToToday = false, initialActions = [], onActionsChange }) {
   // Only show loading if we don't have initial data
@@ -238,6 +239,14 @@ function Reports({ profile, onClose, openToToday = false, initialActions = [], o
       fetchActionsForPeriod(periodStart, true);
     }
   };
+
+  // Back gesture: close the edit popup first, then go from a day back to the calendar.
+  useBackLayer(!!actionToEdit, handleCloseEditPopup);
+  // When the day list was opened directly via "Today", going back closes Reports
+  // itself (see handleBackToCalendar), so the Reports layer handles that case.
+  const dayListHasOwnBackLayer =
+    showDayList && !(openToToday && !hasShownCalendar);
+  useBackLayer(dayListHasOwnBackLayer, handleBackToCalendar);
 
   // Check if we need to fetch more data when navigating the period
   // Only fetch when we reach the edge of already-fetched data

@@ -3,6 +3,7 @@ import { API_URL } from '../constants/constants';
 import Spinner from './Spinner';
 import RefreshButton from './RefreshButton';
 import { apiFetch } from '../utils/api';
+import { useBackLayer } from '../utils/useBackLayer';
 import './AdminPanel.css';
 
 function AdminPanel({ userId, babyProfileId, onClose, onRefreshReady }) {
@@ -182,6 +183,10 @@ function AdminPanel({ userId, babyProfileId, onClose, onRefreshReady }) {
     }
   };
 
+
+  // Let the phone/browser back action cancel a confirmation or leave the blocked list.
+  useBackLayer(!!confirmingDeleteUserId, handleCancelDelete);
+  useBackLayer(showBlockedUsers, () => setShowBlockedUsers(false));
 
   if (loading) {
     return (

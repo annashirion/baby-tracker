@@ -9,6 +9,7 @@ import LoadingDots from './LoadingDots';
 import RefreshButton from './RefreshButton';
 import { API_URL, ACTION_TYPES, DIAPER_TYPES } from '../constants/constants';
 import { apiFetch } from '../utils/api';
+import { useBackLayer } from '../utils/useBackLayer';
 
 function BabyProfileView({ profile, onClose, userId, userEmoji }) {
   const [showDiaperAction, setShowDiaperAction] = useState(false);
@@ -53,6 +54,16 @@ function BabyProfileView({ profile, onClose, userId, userEmoji }) {
       return () => clearInterval(interval);
     }
   }, [lastSleepAction, lastFeedAction]);
+
+  // Let the phone/browser back action close whichever overlay is open.
+  useBackLayer(showReports, () => {
+    setShowReports(false);
+    setOpenReportsToToday(false);
+  });
+  useBackLayer(showDiaperAction, () => setShowDiaperAction(false));
+  useBackLayer(showOtherAction, () => setShowOtherAction(false));
+  useBackLayer(showSleepAction, () => setShowSleepAction(false));
+  useBackLayer(showFeedAction, () => setShowFeedAction(false));
 
   // Get date range for the calendar view (4 days: 3 days ago to today)
   const getCalendarDateRange = () => {

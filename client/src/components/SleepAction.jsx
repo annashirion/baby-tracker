@@ -6,6 +6,7 @@ import './ActionModal.css';
 import './TimeInput.css';
 import './SleepAction.css';
 import { ACTION_TYPES } from '../constants/constants';
+import { useBackLayer } from '../utils/useBackLayer';
 
 function SleepAction({ profile, userId, userEmoji, onClose, onSuccess, lastSleepAction }) {
   const [showResetConfirm, setShowResetConfirm] = useState(false);
@@ -33,6 +34,8 @@ function SleepAction({ profile, userId, userEmoji, onClose, onSuccess, lastSleep
   const handleResetCancel = () => {
     setShowResetConfirm(false);
   };
+
+  useBackLayer(showResetConfirm, handleResetCancel);
 
   const handleResetConfirm = async () => {
     setShowResetConfirm(false);

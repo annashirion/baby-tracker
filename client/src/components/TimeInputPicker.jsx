@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import DateTimePicker from './DateTimePicker';
+import { useBackLayer } from '../utils/useBackLayer';
 import './TimeInput.css';
 
 function TimeInputPicker({ value, onChange, className = '', id, label }) {
@@ -17,6 +18,9 @@ function TimeInputPicker({ value, onChange, className = '', id, label }) {
   const handlePickerClose = () => {
     setShowPicker(false);
   };
+
+  // Let the phone/browser back action close the time picker first.
+  useBackLayer(showPicker, handlePickerClose);
 
   // Format value for display
   const formatDisplayValue = (val) => {

@@ -7,6 +7,7 @@ import EmojiPicker from './components/EmojiPicker'
 import Spinner from './components/Spinner'
 import { API_URL } from './constants/constants'
 import { getAuthToken, setAuthToken, removeAuthToken, apiFetch } from './utils/api'
+import { useBackLayer } from './utils/useBackLayer'
 import './App.css'
 const OPEN_PROFILE_STORAGE_KEY = 'babyTracker_openProfile'
 
@@ -17,6 +18,17 @@ function App() {
   const [selectedProfile, setSelectedProfile] = useState(null)
   const [openProfile, setOpenProfile] = useState(null)
   const adminPanelRefreshRef = useRef(null)
+
+  // Let the phone/browser back action close the open profile view.
+  useBackLayer(!!openProfile, () => {
+    setOpenProfile(null)
+    localStorage.removeItem(OPEN_PROFILE_STORAGE_KEY)
+  })
+
+  // Let the phone/browser back action close the users (admin) view.
+  useBackLayer(!!selectedProfile, () => {
+    setSelectedProfile(null)
+  })
 
   // Load user from backend and restore profile from localStorage on mount
   useEffect(() => {

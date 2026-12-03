@@ -10,6 +10,7 @@ import './OtherAction.css';
 import './ActionEditPopup.css';
 import { API_URL, ACTION_TYPES, DIAPER_TYPES } from '../constants/constants';
 import { apiFetch } from '../utils/api';
+import { useBackLayer } from '../utils/useBackLayer';
 
 function ActionEditPopup({ action, onClose, onDelete, onUpdate }) {
   const [saving, setSaving] = useState(false);
@@ -150,6 +151,8 @@ function ActionEditPopup({ action, onClose, onDelete, onUpdate }) {
   const handleDeleteCancel = () => {
     setShowDeleteConfirm(false);
   };
+
+  useBackLayer(showDeleteConfirm, handleDeleteCancel);
 
   const handleDeleteConfirm = async () => {
     try {

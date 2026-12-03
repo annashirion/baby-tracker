@@ -6,6 +6,7 @@ import './ActionModal.css';
 import './TimeInput.css';
 import './FeedAction.css';
 import { ACTION_TYPES } from '../constants/constants';
+import { useBackLayer } from '../utils/useBackLayer';
 
 function FeedAction({ profile, userId, userEmoji, onClose, onSuccess, lastFeedAction }) {
   const [ml, setMl] = useState('');
@@ -58,6 +59,8 @@ function FeedAction({ profile, userId, userEmoji, onClose, onSuccess, lastFeedAc
   const handleResetCancel = () => {
     setShowResetConfirm(false);
   };
+
+  useBackLayer(showResetConfirm, handleResetCancel);
 
   const handleResetConfirm = async () => {
     setShowResetConfirm(false);

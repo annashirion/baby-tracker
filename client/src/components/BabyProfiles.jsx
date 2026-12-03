@@ -4,6 +4,7 @@ import Spinner from './Spinner';
 import RefreshButton from './RefreshButton';
 import { ALLOWED_JOIN_CODE_CHARS, API_URL } from '../constants/constants';
 import { apiFetch } from '../utils/api';
+import { useBackLayer } from '../utils/useBackLayer';
 
 function BabyProfiles({ userId, onViewUsers, onOpenProfile }) {
   const [profiles, setProfiles] = useState([]);
@@ -449,6 +450,16 @@ function BabyProfiles({ userId, onViewUsers, onOpenProfile }) {
       });
     }
   };
+
+  // Let the phone/browser back action close forms and confirmations on this screen.
+  useBackLayer(showCreateForm, () => setShowCreateForm(false));
+  useBackLayer(showJoinForm, () => {
+    setShowJoinForm(false);
+    setRateLimitActive(false);
+  });
+  useBackLayer(!!editingProfileId, handleCancelEdit);
+  useBackLayer(!!confirmingDeleteId, handleCancelDelete);
+  useBackLayer(!!confirmingLeaveId, handleCancelLeave);
 
   if (loading) {
     return (
